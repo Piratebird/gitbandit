@@ -63,7 +63,7 @@ python __main__.py
 
 ## Roadmap (Features to add when I'm less lazy prolly)
 
-- [ ] **Time Traveler:** Spoofing `GIT_AUTHOR_DATE` to commit into the past.
+- [x] **Time Traveler:** Spoofing `GIT_AUTHOR_DATE` to commit into the past.
 - [ ] **Better UX:** Polish up the CLI interactions.
 - [ ] **The "Green Square" Canvas:** Build a TUI to actually *draw* specific shapes on the GitHub contribution graph using targeted commits.
 - [ ] **Engine Swap:** Possible implementation of the native `subprocess` library instead of `PyGithub` (or make it a user choice).
