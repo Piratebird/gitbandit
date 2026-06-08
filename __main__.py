@@ -2,10 +2,28 @@
 
 ###--- IMPORTS ---###
 from core.auth import authenticate_github
-from core.commiter import update_or_create_file, time_travel_commits
+from core.commiter import (
+    update_or_create_file,
+    time_travel_commits,
+    time_travel_commits_between,
+)
+from core.date_parser import parse_user_date
 from core.repo_manager import get_or_create_repo
 import random
 import time
+
+##--- FUNCTIONS ---#
+# refacoring like a bob the builder but less houses and shenanigans
+# can we fix it ? yes we can (hopefully)
+
+
+def prompt_for_date(prompt):
+    while True:
+        date_input = input(prompt).strip()
+        try:
+            return parse_user_date(date_input)
+        except ValueError as e:
+            print(f"Invalid date: {e}")
 
 
 ##--- MAIN FUNCTION ---#
@@ -36,10 +54,25 @@ def main():
         ).strip()
 
         if mode == "2":
-            days_input = input(
-                "How many days back do you want to travel? (default 90): "
+            travel_mode = input(
+                "\nTime Travel mode:\n(1) Days back\n(2) Date range\nChoice: "
             ).strip()
-            days_back = int(days_input) if days_input.isdigit() else 90
+
+            if travel_mode == "2":
+                start_date = prompt_for_date(
+                    "Enter start date (D-M-YYYY, D/M/YYYY, or YYYY-MM-DD): "
+                )
+                end_date = prompt_for_date(
+                    "Enter end date (D-M-YYYY, D/M/YYYY, or YYYY-MM-DD): "
+                )
+                if start_date > end_date:
+                    print("Error: Start date cannot be after end date. Aborting.")
+                    return
+            else:
+                days_input = input(
+                    "How many days back do you want to travel? (default 90): "
+                ).strip()
+                days_back = int(days_input) if days_input.isdigit() else 90
 
             author_name = (
                 input(f"Enter author name (default '{user.login}'): ").strip()
@@ -55,7 +88,12 @@ def main():
                 return
 
             # BACK TO THE FUTURE WE GO
-            time_travel_commits(repo, days_back, author_name, author_email)
+            if travel_mode == "2":
+                time_travel_commits_between(
+                    repo, start_date, end_date, author_name, author_email
+                )
+            else:
+                time_travel_commits(repo, days_back, author_name, author_email)
         else:
             # get the number of commits to make from user input or use a default value of 5
             max_commits_input = input(
@@ -93,4 +131,5 @@ def main():
 
 # main door ig
 if __name__ == "__main__":
+    # future me please make a better ui/ux design
     main()
