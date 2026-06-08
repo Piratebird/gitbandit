@@ -1,5 +1,5 @@
 # python bs
-*/__pycache__/
+__pycache__/
 *.pyc
 *.pyo
 venv
@@ -7,3 +7,6 @@ venv
 
 # env variables (super duper secret stuff)
 .env
+
+# testing 
+tests/
